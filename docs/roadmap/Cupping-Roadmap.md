@@ -164,7 +164,7 @@ Freeze report examples and expected SHA-256 values. Compare exact bytes between 
 
 ### Barista deliverables
 
-Barista B9 owns S5.3 and S5.4 after its B1 catalog, alongside B2/B3 and before B4 qualification. Assign one Barista session to edit the adapter. Cupping supplies reports, a pinned scanner and consumer tests. Share these results with Barista B4 for Q1 and Q5.
+Barista B9 owns S5.3 and S5.4 after its B1 catalog, alongside B2/B3 and before B4 qualification. Assign one Barista session to edit the adapter. Cupping supplies the scanner and supporting qualification evidence, including labelled reports and consumer tests. Share these results with Barista B4 for Q1 and Q5.
 
 3. **S5.3 Add the admission adapter.** Pin the candidate, enforce the restricted worker profile, validate the report before engine inspection and retain the existing qualified digest restriction. Use one policy path for CLI and HTTP. Write the receipt and publish the alias transactionally.
 4. **S5.4 Exercise recovery.** Test interrupted staging, replacement, receipt persistence, restart, policy changes while queued and resident reuse. Previously installed entries without current evidence must be reassessed. A failed update must preserve the old revision.
@@ -202,7 +202,7 @@ Run pinned [GGUF Radar 0.2.0](https://pypi.org/project/gguf-radar/0.2.0/) in an 
 
 Pin one scanner candidate, Barista build and EI bundle for the integrated checks. Join the deterministic report, admission decision and generation receipt by digest or stable ID. Record the model SHA-256, scanner rules and profile, tokenizer, selected template, renderer and policy versions. Cite the same run in S6 and B4. Each project can decide its own release from the applicable evidence without waiting for a peer to publish.
 
-Barista B4 runs the direct reference, raw loopback comparison, streaming and cancellation, four frozen captures and paired Q6 on compatible builds. The working Q6 proposal, subject to Larry’s acceptance, is a median served/direct decode ratio of at least 0.98 separately at 4K and 32K on the same incremental path. The EI Phase 3 throughput measurements cover standalone decode.
+Barista B4 runs the direct reference, raw loopback comparison, streaming and cancellation, four frozen captures and paired Q6 on compatible builds. Larry Mitchell approved the B4 Q6 criterion on 16 December 2026. The registered paired protocol requires a median served/direct decode throughput ratio ≥ 0.98 separately at 4K and 32K on the same incremental path. Both depths must pass. The EI Phase 3 throughput measurements cover standalone decode.
 
 ### S6.3 Measure cost and publish
 
