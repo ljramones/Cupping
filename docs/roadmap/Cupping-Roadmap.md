@@ -2,6 +2,8 @@
 
 **Delivery proposal 0.1 · 16 December 2026 · Companion to Cupping architecture 0.1**
 
+The working roadmap includes the 16 December cross-project handoffs. [Barista roadmap](https://github.com/ljramones/Barista/blob/main/docs/roadmap/Barista-Roadmap.md) · [ExpressoInference roadmap](https://github.com/ljramones/ExpressoInference/blob/main/docs/roadmap.md) · [Original 0.1 proposal (PDF)](Cupping-Roadmap.pdf)
+
 ## Plan. From a local scan to a release
 
 > Deliver one offline Java 25 scanner through a library and CLI. Qualify what the scanner detects, how it reports gaps and how Barista handles that evidence before widening format support.
@@ -16,7 +18,7 @@
 | S3 | S1 | Region and tensor checks with a per-type coverage matrix |
 | S4 | S2 and S3 | Versioned rules, canonical evidence and stable outcome logic |
 | S5 | S4 | Packaged library, CLI and Barista integration candidate |
-| S6 | S5 | First-release evidence and separate scanner and service decisions |
+| S6 | S5 standalone candidate to start | Separate decisions for scanner distribution, Barista admission and EI compatibility |
 | S7 | S6 scanner | Native Image decision and optional distribution |
 | S8 | S6 scanner | Independent evaluation of a second format |
 
@@ -45,7 +47,7 @@ Proposed starting values are a 1 MiB read window, 8 MiB maximum report and 512 M
 
 ### Exit and evidence
 
-Commit the threat model, versioned schemas, budget table, dependency checks and fixture manifest. A contract test must distinguish the four CLI outcomes, a finding with a simultaneous gap, and a failed run with retained findings. Pin acceptance criteria before candidate measurements. Make the signed-off scope available to S1.
+Commit the threat model, versioned schemas, budget table, dependency checks and fixture manifest. A contract test must distinguish the four CLI outcomes, a finding with a simultaneous gap, and a failed run with retained findings. Pin acceptance criteria before candidate measurements. Give S1 the signed-off scope. Give Barista the frozen contract and small labelled reports for its consumer tests, including expected outcomes for a reviewed default with an unreviewed named template, incomplete coverage and worker failure. This CPU handoff can proceed alongside B0–B2.
 
 ## S1. Identify and map a GGUF file
 
@@ -86,7 +88,7 @@ Compare the reference file digest with an independently computed value. Check th
 | Input | Expected evidence |
 | --- | --- |
 | Exact reviewed default | Match for the named context. Preserve results of independent static checks. |
-| Extra `tool_use` template | Review finding for the added name even when the default matches. |
+| Reviewed default plus unreviewed `tool_use` template | Inventory both names and hash their exact bytes. Report the default match and a review finding for the addition. Supply this labelled case to B3/B9 and EI 5b-2. |
 | Changed whitespace or encoding | Compare raw bytes. No normalization can turn a changed identity into a match. |
 | No reference requested | Inventory and static checks run. The plan exposes the absence of a comparison. |
 | Invalid requested reference | Fail explicitly. Never retry without that reference. |
@@ -114,6 +116,10 @@ Publish the reference schema, reviewed samples, expected digests and actual per-
 | Q6_K | Correct 256-value, 210-byte block accounting, including spans crossing a read boundary. |
 | Supported floating point | Explicit list of content checks, their applicable byte ranges and known limitations. |
 | Other or uncertain type | Reason and affected region. No extrapolation from the file's advertised quantization. |
+
+### Coverage for new GGUF families
+
+Before Barista advertises an EI Phase 6 or Phases 10–12 family, compare its actual tensor types, default and named templates, and package layout with the S2/S3 matrix. Extend and qualify the checks its intended use requires. Track gaps by family even for models that use the current GGUF container. S8 concerns adoption of a second format.
 
 ### Exit and evidence
 
@@ -158,6 +164,8 @@ Freeze report examples and expected SHA-256 values. Compare exact bytes between 
 
 ### Barista deliverables
 
+Barista B9 owns S5.3 and S5.4 after its B1 catalog, alongside B2/B3 and before B4 qualification. Assign one Barista session to edit the adapter. Cupping supplies reports, a pinned scanner and consumer tests. Share these results with Barista B4 for Q1 and Q5.
+
 3. **S5.3 Add the admission adapter.** Pin the candidate, enforce the restricted worker profile, validate the report before engine inspection and retain the existing qualified digest restriction. Use one policy path for CLI and HTTP. Write the receipt and publish the alias transactionally.
 4. **S5.4 Exercise recovery.** Test interrupted staging, replacement, receipt persistence, restart, policy changes while queued and resident reuse. Previously installed entries without current evidence must be reassessed. A failed update must preserve the old revision.
 
@@ -167,6 +175,10 @@ Freeze report examples and expected SHA-256 values. Compare exact bytes between 
 | --- | --- |
 | Standalone | A CPU-only, offline installation passes the library and CLI suite with no Python or engine dependency. |
 | Service | Harmless probes confirm OS restrictions. Required failures reach neither EI inspection nor alias publication. Successful imports survive restart and show the expected receipt. |
+
+Use the S2 mixed-template fixture through the packaged adapter. Barista withholds the unauthorized use. For approved chat, EI 5b-2 must demonstrate explicit template selection and restricted operations and report the selected digest, renderer version, exact token IDs and length. A match on prompt IDs alone leaves the restriction unverified. Withhold the affected capability until the evidence is available.
+
+When EI adds a repacked-weight cache keyed by GGUF digest and kernel version, exercise a valid hit, stale key and damaged data. EI independently validates the artifact and rejects or rebuilds invalid cache entries. Check that Barista refuses a now-ineligible revision even on a warm hit. Limit Cupping’s report to the GGUF bytes actually scanned.
 
 Use a scripted engine to test failure ordering and the real packaged adapter for supported use. Record the tested revisions separately. An unqualified service profile remains disabled. Scanner qualification can continue independently. Hardware and real rendering claims belong to the evidence lanes in S6.
 
@@ -188,9 +200,13 @@ Run pinned [GGUF Radar 0.2.0](https://pypi.org/project/gguf-radar/0.2.0/) in an 
 | Barista admission | S5 service checks plus packaged CLI and HTTP parity, offline recovery, enforced isolation and coherent receipts. Include existing Q1 and Q5 checks. |
 | EI compatibility | On the approved M4 Max, compare direct and served prompt IDs, preserve all four frozen logit captures and run the registered Q6 procedure. Qualify chat only when EI exposes the required renderer evidence. |
 
+Pin one scanner candidate, Barista build and EI bundle for the integrated checks. Join the deterministic report, admission decision and generation receipt by digest or stable ID. Record the model SHA-256, scanner rules and profile, tokenizer, selected template, renderer and policy versions. Cite the same run in S6 and B4. Each project can decide its own release from the applicable evidence without waiting for a peer to publish.
+
+Barista B4 runs the direct reference, raw loopback comparison, streaming and cancellation, four frozen captures and paired Q6 on compatible builds. The working Q6 proposal, subject to Larry’s acceptance, is a median served/direct decode ratio of at least 0.98 separately at 4K and 32K on the same incremental path. The EI Phase 3 throughput measurements cover standalone decode.
+
 ### S6.3 Measure cost and publish
 
-Report hashing-only, scan, complete import, recovery, cold load and resident reuse separately. Record file bytes, memory peak, cache state, host, repetitions, median and range. Interleave baseline and candidate. Confirm no scan enters the token loop.
+Report hashing-only, scan, complete import, recovery, cold load and resident reuse separately. Record file bytes, memory peak, cache state, host, repetitions, median and range. Interleave baseline and candidate. Measure service startup separately. Barista B5 uses the released service, B6 applies the local-import checks to downloads and rollback, and B7 checks each pinned revision before service. Keep scans outside token generation and batch execution.
 
 Publish the standalone release only after its lane passes. Claim integrated support only for profiles whose service and applicable EI checks pass. Explicitly list pending cells, affected uses and rerun instructions. A missing GPU result cannot become a software pass.
 
@@ -205,7 +221,7 @@ Would a native distribution deliver a meaningful installation, startup or memory
 ### Work
 
 1. **S7.1 Establish the comparison.** Pin Java and GraalVM toolchains, architecture, build flags and license choices. Compare the same scanner source, detector revisions and rule data. Inventory resources and [Native Image metadata](https://www.graalvm.org/jdk25/reference-manual/native-image/metadata/).
-2. **S7.2 Check behaviour.** Repeat every mandatory scanner vector on each proposed target. Exercise missing resources, packaged reference loading, exit codes, cancellation and report limits. Repeat service isolation tests before enabling a native worker.
+2. **S7.2 Check behaviour.** Repeat every mandatory scanner vector on each proposed target. Exercise missing resources, packaged reference loading, exit codes, cancellation and report limits. Repeat service isolation tests before enabling a native worker. EI 13.6 packages Barista’s server. Barista B8 owns the final distribution and deployment tests. A package containing the JVM worker must account for that runtime.
 3. **S7.3 Measure deployment.** Compare installed bytes including the required runtime, cold startup, peak process memory, scan time and packaging complexity. Keep first-process costs separate from steady-state file I/O.
 
 ### Comparison rules

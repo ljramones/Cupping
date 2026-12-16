@@ -12,7 +12,7 @@ Browse all project documents in the [documentation index](docs/README.md).
 
 - **Project concept.** Use cases, scan scope, and first-release acceptance criteria. [Concept (Markdown)](docs/concept/Cupping-Concept.md) · [Concept (PDF)](docs/concept/Cupping-Concept.pdf)
 - **Architecture proposal.** Scanner components, report format, CLI exit codes, and how Barista uses an isolated worker during model import. [Architecture (Markdown)](docs/architecture/Cupping-Architecture.md) · [Architecture (PDF)](docs/architecture/Cupping-Architecture.pdf)
-- **Phased roadmap.** S0–S6 take the scanner from its first contracts through release qualification. S7 evaluates native packaging and S8 evaluates a second model format. Both are optional follow-ups. [Roadmap (Markdown)](docs/roadmap/Cupping-Roadmap.md) · [Roadmap (PDF)](docs/roadmap/Cupping-Roadmap.pdf)
+- **Phased roadmap.** S0–S6 take the scanner from its first contracts through release qualification. S7 evaluates native packaging and S8 evaluates a second model format. Both are optional follow-ups. [Roadmap (Markdown)](docs/roadmap/Cupping-Roadmap.md) · [Original 0.1 roadmap (PDF)](docs/roadmap/Cupping-Roadmap.pdf)
 
 After editing files under `docs/`, refresh the index locally with `python3 scripts/update-docs-index.py` (Python 3.11+). GitHub Actions also runs the generator when documentation changes reach `main`.
 
