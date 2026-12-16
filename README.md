@@ -2,7 +2,12 @@
 
 Cupping is a planned **JDK 25** library and command-line tool for inspecting local GGUF model files before loading them into an inference engine. Both interfaces will use the same scanner, designed to run offline on a CPU. The scanner will open each file read-only and inspect its bytes without running the model or rendering its chat templates.
 
-The project is at the concept stage. Read the full proposal in [Markdown](docs/concept/Cupping-Concept.md) or [PDF](docs/concept/Cupping-Concept.pdf).
+## Proposed architecture
+
+The design calls for two Maven artifacts. The `cupping` library will validate the GGUF layout, stream checks over bounded byte ranges, and produce a canonical JSON report. The `cupping-cli` launcher will call the same Java API. The initial scan profile covers one little-endian GGUF v3 file at a time.
+
+- **Project concept.** Use cases, scan scope, and first-release acceptance criteria. [Concept (Markdown)](docs/concept/Cupping-Concept.md) · [Concept (PDF)](docs/concept/Cupping-Concept.pdf)
+- **Architecture proposal.** Scanner components, report format, CLI exit codes, and how Barista uses an isolated worker during model import. [Architecture (Markdown)](docs/architecture/Cupping-Architecture.md) · [Architecture (PDF)](docs/architecture/Cupping-Architecture.pdf)
 
 ## What a scan will report
 
