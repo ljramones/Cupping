@@ -1,0 +1,74 @@
+{
+  "platform": "27.0.1 arm64",
+  "cache": "warm after independent SHA-256; fresh process per operation",
+  "bytes": 4920738944,
+  "artifact": "667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29",
+  "report": "a0eadd07c22ebae7810723e6adcc4bd2a9d0b1973b3730088ab723d270bb47a7",
+  "build": "6f1372735ac7a869461368d33349bd2fda9be85fa5d86f07a680d645484e28ea",
+  "rule": "e4d956f7d464a903b29ce488f686949b4299e63ad202cac5789a5059bc492607",
+  "limits": "996e4e02b1dd4a1dc4fb5c526c1549ff8d0e2822425f947dd3f435dbcaeedb58",
+  "summary": {
+    "hash": {
+      "medianSeconds": 2.1787,
+      "rangeSeconds": [
+        2.0942,
+        2.3464
+      ],
+      "peakRssBytes": 1638400
+    },
+    "scan": {
+      "medianSeconds": 4.3036,
+      "rangeSeconds": [
+        4.1164,
+        5.75
+      ],
+      "peakRssBytes": 159416320
+    }
+  },
+  "trials": {
+    "hash": [
+      {
+        "seconds": 2.1787,
+        "maxRssBytes": 1638400
+      },
+      {
+        "seconds": 2.3464,
+        "maxRssBytes": 1605632
+      },
+      {
+        "seconds": 2.3284,
+        "maxRssBytes": 1605632
+      },
+      {
+        "seconds": 2.1073,
+        "maxRssBytes": 1638400
+      },
+      {
+        "seconds": 2.0942,
+        "maxRssBytes": 1605632
+      }
+    ],
+    "scan": [
+      {
+        "seconds": 4.4436,
+        "maxRssBytes": 158679040
+      },
+      {
+        "seconds": 5.75,
+        "maxRssBytes": 159416320
+      },
+      {
+        "seconds": 4.3036,
+        "maxRssBytes": 158187520
+      },
+      {
+        "seconds": 4.1761,
+        "maxRssBytes": 158597120
+      },
+      {
+        "seconds": 4.1164,
+        "maxRssBytes": 158302208
+      }
+    ]
+  }
+}

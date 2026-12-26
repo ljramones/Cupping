@@ -1,0 +1,13 @@
+# Scanner contracts for gguf-local-v1
+
+The caller protects one regular file and supplies a local reference independently. The Java API accepts a path, fixed profile, optional reference, limits and cancellation. The CLI accepts one explicit path, optional `--reference PATH` and `--json`. The scanner never renders metadata or opens a secondary path named in a model. A service must isolate the worker and protect the scanned object through the last engine use.
+
+Schema version 1 separates artifact identity, scanner/build/profile/rule/limits/reference pins, per-check results and summary. Check IDs are `identity`, `layout`, `region`, `template.inventory`, `template.static`, `template.compare` and `weight`. Each declares a revision, scope, covered units, remaining gaps and findings. Incomplete checks survive a full file hash. Unrequested reference comparison is explicit. Use bounded stable codes and byte locations. Never copy model text to the report.
+
+A trusted reference supplies a schema version, source revision, tokenizer digest, optional expected artifact digest, and exact template names, intended uses and raw-byte SHA-256 values. The caller selects the reference for the revision and intended use. Hash the actual tokenizer metadata independently. Unknown schema versions, duplicate identities or invalid digests fail the invocation.
+
+Failed runs return 1, finished runs with findings return 2, finished runs with gaps return 3 and completely examined artifacts with full identity and zero findings return 0. A12 regression vectors are extra tool_use template + missing weight check (2), reviewed template alone (3), complete weights alone (2), and both resolved (0). Findings remain visible on later failure.
+
+Budgets per scan are a 1 MiB read window, 8 MiB encoded report, 32 MiB directory, 65,536 metadata entries, 32,768 tensor descriptors, 1,048,576 cumulative array elements, 1 MiB per string, 1 KiB identifiers, 1 MiB reference, 256 templates and 2,048 evidence details. Directory and aggregate limits cover the qualified tokenizer while bounding allocation. Four dimensions and one-dimensional metadata arrays follow GGUF v3. Buffer, report and heap baselines come from S0. A resource limit records a gap. A failed read or cancellation fails the run. A service separately controls wall time, address space, CPU and filesystem access.
+
+Check IDs remain stable across compatible revisions. Change the revision and pinned rule digest when semantics change. A changed scanner, rules, reference, limits or profile requires a new scan. The caller binds admission to an artifact and permitted use. Publish a new schema version for incompatible wire changes.
