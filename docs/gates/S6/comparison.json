@@ -1,0 +1,91 @@
+{
+  "radar": "0.2.0",
+  "cases": [
+    {
+      "file": "sample.gguf",
+      "artifact": "b476ca74a42db39549b9b00806c5a860d64f7586e7c249fc53849f5cd42ebb66",
+      "expected": 0,
+      "exit": 0,
+      "findings": [],
+      "gaps": [],
+      "radar": "CLEAN",
+      "radarExit": 0
+    },
+    {
+      "file": "mixed.gguf",
+      "artifact": "74f417675d5326e05bed44473e262bcee351c7cb5d36962c740bf347d3197ecf",
+      "expected": 2,
+      "exit": 2,
+      "findings": [
+        "UNREVIEWED_TEMPLATE"
+      ],
+      "gaps": [
+        "UNSUPPORTED_TENSOR_TYPE"
+      ],
+      "radar": "CLEAN",
+      "radarExit": 0
+    },
+    {
+      "file": "gap.gguf",
+      "artifact": "9b37eb7eed6d3b1543c6f98c95fd289c578e4b562276dd8f5c0a913dda7ad136",
+      "expected": 3,
+      "exit": 3,
+      "findings": [],
+      "gaps": [
+        "UNSUPPORTED_TENSOR_TYPE"
+      ],
+      "radar": "CLEAN",
+      "radarExit": 0
+    },
+    {
+      "file": "flag.gguf",
+      "artifact": "9f8adc33dccf274632383adc6515ffb17efec45d787204b89942a30fab19e81f",
+      "expected": 2,
+      "exit": 2,
+      "findings": [
+        "NONFINITE_BLOCK_SCALE"
+      ],
+      "gaps": [],
+      "radar": "CLEAN",
+      "radarExit": 0
+    },
+    {
+      "file": "structured.gguf",
+      "artifact": "d4f229a554459d642e32228bb7123843f7f5f6e7fdb3b0a96cf679ad4f45a277",
+      "expected": 2,
+      "exit": 2,
+      "findings": [
+        "PNG_HEADER"
+      ],
+      "gaps": [],
+      "radar": "CLEAN",
+      "radarExit": 0
+    },
+    {
+      "file": "truncated.gguf",
+      "artifact": "b83633aa785344791618f2fddf131b010ea04912a60430760b070bad293f65bd",
+      "expected": 2,
+      "exit": 2,
+      "findings": [
+        "TRUNCATED"
+      ],
+      "gaps": [
+        "PREREQUISITE"
+      ],
+      "radar": "ERROR",
+      "radarExit": 1
+    },
+    {
+      "file": "upload-42.part",
+      "artifact": "ebdd40d6e32073e528901d1522db388a788d639a32ace046b49eb143cc68781f",
+      "expected": 2,
+      "exit": 2,
+      "findings": [
+        "UNREVIEWED_TEMPLATE"
+      ],
+      "gaps": [],
+      "radar": "CLEAN",
+      "radarExit": 0
+    }
+  ]
+}

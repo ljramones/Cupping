@@ -1,0 +1,63 @@
+{
+  "cases": 16,
+  "reports": {
+    "sample.gguf": "05611db4c9186756718d9b217b81bfebd98ce9056d86f0d629e639ba4bbebc8b",
+    "upload-42.part": "b81e0c5b02f49948977de910f9bddd4ac29d4f4e6e0ff8895035aadf4c3b26da",
+    "mixed.gguf": "6bcacf856f58e0e6488c2e85e03bc35f012f9e9ddd39690226197da666a5b34d",
+    "gap.gguf": "9622aba24ff4acb69527a2702ff3a8a160fa0e925f820e093b9680f1dbced8aa",
+    "flag.gguf": "a4581d3aecd2cf1021927acaf32b1ca453d9aa659ac061b50cdf751459122058",
+    "structured.gguf": "017db71e1a1c0cd3f5285e019890a7f892a41c03068b28086fa07e27cca66e22",
+    "truncated.gguf": "5003a728863c3ace3f849de45631280a7e30fc7e74405970ba3bd50fc166b172",
+    "f32.part": "3513820d8ceaf0cd369010829ed7116b267b9fbb87087eafac2b458ab15ec720",
+    "f16.part": "e44ac89c76d32641d54471d0240298d0e55e5bfa2fdd40577813d3eedf675ea6",
+    "f32-image.part": "f80f7ee8c36fc278ba146e4191f232003a351c8ecc681439a072e2000218ca42",
+    "f16-image.part": "8e57b880b556d46834780a695a3b935b2b2843db20c3f2740e98fc9b1765b325",
+    "tail.part": "8bddf070426c56eadb4f47c859431dfbc293db088c8f24da786235bbd210d26f",
+    "unsupported.part": "c38ea908360654fe3780fbbaf9aab5dfb1a29b11a3707a8e2284a1be2c8e06ae",
+    "same.part": "05611db4c9186756718d9b217b81bfebd98ce9056d86f0d629e639ba4bbebc8b",
+    "directive.part": "bf7968804a1776597998513fcbb29b1a0982c4400cfc3cfcf50417dab7a94f68",
+    "greeting.part": "a6b7f27e8b8bcd426d0f44cff7f65a925310e6d2d1a691743289442d2ccafc71"
+  },
+  "counts": {
+    "findings": {
+      "template.compare/UNREVIEWED_TEMPLATE": 2,
+      "weight/NONFINITE_BLOCK_SCALE": 1,
+      "weight/PNG_HEADER": 3,
+      "layout/TRUNCATED": 1,
+      "region/TRAILING_BYTES": 1,
+      "template.static/INSTRUCTION_OVERRIDE": 1
+    },
+    "gaps": {
+      "weight/UNSUPPORTED_TENSOR_TYPE": 2,
+      "region/PREREQUISITE": 2,
+      "template.compare/PREREQUISITE": 2,
+      "template.inventory/PREREQUISITE": 2,
+      "template.static/PREREQUISITE": 2,
+      "weight/PREREQUISITE": 2,
+      "layout/UNSUPPORTED_FORMAT": 1
+    },
+    "checks": {
+      "identity/COMPLETE": 16,
+      "layout/COMPLETE": 15,
+      "region/COMPLETE": 14,
+      "template.compare/NOT_APPLICABLE": 11,
+      "template.inventory/COMPLETE": 14,
+      "template.static/COMPLETE": 14,
+      "weight/COMPLETE": 10,
+      "template.compare/COMPLETE": 3,
+      "weight/INCOMPLETE": 4,
+      "region/INCOMPLETE": 2,
+      "template.compare/INCOMPLETE": 2,
+      "template.inventory/INCOMPLETE": 2,
+      "template.static/INCOMPLETE": 2,
+      "layout/INCOMPLETE": 1,
+      "weight/NOT_APPLICABLE": 2
+    },
+    "types": {
+      "Q4_K": 12,
+      "Q6_K": 6,
+      "F32": 2,
+      "F16": 2
+    }
+  }
+}
